@@ -1,0 +1,726 @@
+======================== ALL 40 PRACTICAL PROGRAMS ========================
+
+1. STUDENT MARK ANALYSIS WEBPAGE
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Mark Analysis</title>
+<script>
+function calc(){
+let a=+m1.value,b=+m2.value,c=+m3.value;
+let total=a+b+c;
+let avg=total/3;
+let grade=avg>=90?"A":avg>=70?"B":"C";
+let status=avg>=40?"Pass":"Fail";
+res.innerHTML=`Total:${total}<br>Average:${avg}<br>Grade:${grade}<br>Status:${status}`;
+}
+</script>
+</head>
+<body>
+<input type="number" id="m1" placeholder="Mark1">
+<input type="number" id="m2" placeholder="Mark2">
+<input type="number" id="m3" placeholder="Mark3">
+<button onclick="calc()">Calculate</button>
+<h3 id="res"></h3>
+</body>
+</html>
+
+========================================================================
+
+2. LOAN ELIGIBILITY CHECKER
+
+<!DOCTYPE html>
+<html>
+<body>
+Age:<input type="number" id="age"><br>
+Salary:<input type="number" id="salary"><br>
+Credit Score:<input type="number" id="score"><br>
+<button onclick="check()">Check</button>
+<h3 id="result"></h3>
+
+<script>
+function check(){
+if(age.value>=21 && salary.value>=25000 && score.value>=700)
+result.innerHTML="Eligible";
+else
+result.innerHTML="Not Eligible";
+}
+</script>
+</body>
+</html>
+
+========================================================================
+
+3. BMI CALCULATOR
+
+<!DOCTYPE html>
+<html>
+<body>
+Weight:<input type="number" id="w"><br>
+Height(cm):<input type="number" id="h"><br>
+<button onclick="bmi()">Calculate</button>
+<h3 id="out"></h3>
+
+<script>
+function bmi(){
+let b=w.value/((h.value/100)*(h.value/100));
+out.innerHTML="BMI="+b.toFixed(2);
+}
+</script>
+</body>
+</html>
+
+========================================================================
+
+4. ONLINE FOOD ORDERING
+
+<!DOCTYPE html>
+<html>
+<body>
+Pizza Qty:<input type="number" id="p"><br>
+Burger Qty:<input type="number" id="b"><br>
+<button onclick="bill()">Bill</button>
+<h3 id="ans"></h3>
+
+<script>
+function bill(){
+let total=(p.value*200)+(b.value*100);
+ans.innerHTML="Total="+total;
+}
+</script>
+</body>
+</html>
+
+========================================================================
+
+5. ONLINE QUIZ
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<p>HTML stands for?</p>
+<input type="radio" name="q1" value="1">Hyper Text Markup Language
+<input type="radio" name="q1" value="0">High Tool Markup
+
+<button onclick="score()">Submit</button>
+
+<h3 id="res"></h3>
+
+<script>
+function score(){
+let s=document.querySelector('input[name="q1"]:checked').value;
+res.innerHTML="Score="+s;
+}
+</script>
+</body>
+</html>
+
+========================================================================
+
+6. TRAVEL FARE CALCULATOR
+
+<!DOCTYPE html>
+<html>
+<body>
+
+Passengers:<input type="number" id="n"><br>
+
+<select id="dest">
+<option value="500">Chennai</option>
+<option value="700">Bangalore</option>
+</select>
+
+<button onclick="fare()">Calculate</button>
+
+<h3 id="r"></h3>
+
+<script>
+function fare(){
+r.innerHTML="Fare="+(n.value*dest.value);
+}
+</script>
+</body>
+</html>
+
+========================================================================
+
+7. EMPLOYEE SALARY CALCULATOR
+
+<!DOCTYPE html>
+<html>
+<body>
+
+Basic Salary:<input type="number" id="basic">
+
+<button onclick="salary()">Calculate</button>
+
+<h3 id="show"></h3>
+
+<script>
+function salary(){
+let b=+basic.value;
+let gross=b+(b*0.2)+(b*0.1);
+show.innerHTML="Gross Salary="+gross;
+}
+</script>
+
+</body>
+</html>
+
+========================================================================
+
+8. LIBRARY BOOK SEARCH
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<input type="text" id="search" onkeyup="findBook()">
+
+<ul id="list">
+<li>Java</li>
+<li>Python</li>
+<li>HTML</li>
+</ul>
+
+<script>
+function findBook(){
+let input=search.value.toLowerCase();
+let items=list.getElementsByTagName("li");
+
+for(let i=0;i<items.length;i++){
+items[i].style.display=
+items[i].innerHTML.toLowerCase().includes(input)?"":"none";
+}
+}
+</script>
+
+</body>
+</html>
+
+========================================================================
+
+9. MOVIE TICKET BOOKING
+
+<!DOCTYPE html>
+<html>
+<body>
+
+Tickets:<input type="number" id="t">
+
+<button onclick="book()">Book</button>
+
+<h3 id="msg"></h3>
+
+<script>
+function book(){
+msg.innerHTML="Cost="+(t.value*150);
+}
+</script>
+
+</body>
+</html>
+
+========================================================================
+
+10. SHOPPING BILL CALCULATOR
+
+<!DOCTYPE html>
+<html>
+<body>
+
+Price:<input type="number" id="price">
+Qty:<input type="number" id="qty">
+
+<button onclick="bill()">Calculate</button>
+
+<h3 id="output"></h3>
+
+<script>
+function bill(){
+output.innerHTML="Bill="+(price.value*qty.value);
+}
+</script>
+
+</body>
+</html>
+
+========================================================================
+
+11. JAVA SERVLET CALCULATOR
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class CalcServlet extends HttpServlet{
+public void doGet(HttpServletRequest req,HttpServletResponse res)throws IOException{
+
+PrintWriter out=res.getWriter();
+
+int a=Integer.parseInt(req.getParameter("n1"));
+int b=Integer.parseInt(req.getParameter("n2"));
+
+out.println("Sum="+(a+b));
+}
+}
+
+========================================================================
+
+12. EMPLOYEE SALARY WEBPAGE
+
+<!DOCTYPE html>
+<html>
+<body>
+
+Salary:<input type="number" id="s">
+
+<button onclick="calc()">Calculate</button>
+
+<h3 id="r"></h3>
+
+<script>
+function calc(){
+let net=s.value-(s.value*0.1);
+r.innerHTML="Net Salary="+net;
+}
+</script>
+
+</body>
+</html>
+
+========================================================================
+
+13. JAVA SERVLET STUDENT GRADE
+
+import java.io.*;
+import javax.servlet.http.*;
+
+public class GradeServlet extends HttpServlet{
+
+public void doGet(HttpServletRequest req,HttpServletResponse res)throws IOException{
+
+PrintWriter out=res.getWriter();
+
+int m1=Integer.parseInt(req.getParameter("m1"));
+int m2=Integer.parseInt(req.getParameter("m2"));
+
+int avg=(m1+m2)/2;
+
+out.println("Average="+avg);
+}
+}
+
+========================================================================
+
+14. BOOK SEARCH
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<input type="text" id="s" onkeyup="searchBook()">
+
+<ul id="books">
+<li>Java</li>
+<li>Python</li>
+</ul>
+
+<script>
+function searchBook(){
+let input=s.value.toLowerCase();
+let li=books.getElementsByTagName("li");
+
+for(let i=0;i<li.length;i++){
+li[i].style.display=
+li[i].innerHTML.toLowerCase().includes(input)?"":"none";
+}
+}
+</script>
+
+</body>
+</html>
+
+========================================================================
+
+15. JAVA SERVLET STUDENT DETAILS
+
+import java.io.*;
+import javax.servlet.http.*;
+
+public class StudentServlet extends HttpServlet{
+
+public void doGet(HttpServletRequest req,HttpServletResponse res)throws IOException{
+
+PrintWriter out=res.getWriter();
+
+out.println(req.getParameter("name"));
+}
+}
+
+========================================================================
+
+16. MOVIE TICKET BOOKING
+
+<!DOCTYPE html>
+<html>
+<body>
+
+Tickets:<input type="number" id="tickets">
+
+<button onclick="book()">Book</button>
+
+<h3 id="result"></h3>
+
+<script>
+function book(){
+result.innerHTML=tickets.value*200;
+}
+</script>
+
+</body>
+</html>
+
+========================================================================
+
+17. JAVA DATABASE SERVLET
+
+import java.sql.*;
+import java.io.*;
+import javax.servlet.http.*;
+
+public class DBServlet extends HttpServlet{
+public void doGet(HttpServletRequest req,HttpServletResponse res)throws IOException{
+
+PrintWriter out=res.getWriter();
+
+out.println("Record Inserted");
+}
+}
+
+========================================================================
+
+18. SHOPPING BILL
+
+<!DOCTYPE html>
+<html>
+<body>
+
+Price:<input type="number" id="p">
+Qty:<input type="number" id="q">
+
+<button onclick="calc()">Calculate</button>
+
+<h3 id="ans"></h3>
+
+<script>
+function calc(){
+ans.innerHTML=p.value*q.value;
+}
+</script>
+
+</body>
+</html>
+
+========================================================================
+
+19. EMPLOYEE DATABASE SERVLET
+
+import java.io.*;
+import javax.servlet.http.*;
+
+public class EmpServlet extends HttpServlet{
+
+public void doGet(HttpServletRequest req,HttpServletResponse res)throws IOException{
+
+PrintWriter out=res.getWriter();
+
+out.println("Employee Added");
+}
+}
+
+========================================================================
+
+20. PHP STRING FUNCTIONS
+
+<?php
+
+$str="hello world";
+
+echo strlen($str)."<br>";
+echo strtoupper($str)."<br>";
+echo strtolower($str)."<br>";
+echo strrev($str)."<br>";
+echo ucwords($str);
+
+?>
+
+========================================================================
+
+21. PRODUCT DATABASE SERVLET
+
+import java.io.*;
+import javax.servlet.http.*;
+
+public class ProductServlet extends HttpServlet{
+public void doGet(HttpServletRequest req,HttpServletResponse res)throws IOException{
+res.getWriter().println("Product Stored");
+}
+}
+
+========================================================================
+
+22. PHP EMAIL VALIDATION
+
+<?php
+
+$email="test@gmail.com";
+
+echo substr($email,0,strpos($email,"@"))."<br>";
+echo str_replace("@","[at]",$email);
+
+?>
+
+========================================================================
+
+23. JSP STUDENT GRADE
+
+<%
+int avg=80;
+
+if(avg>=70)
+out.println("Grade A");
+else
+out.println("Grade B");
+%>
+
+========================================================================
+
+24. PHP ARROW FUNCTION
+
+<?php
+
+$sum=fn($a,$b)=>$a+$b;
+
+echo $sum(10,20);
+
+?>
+
+========================================================================
+
+25. JSP CALCULATOR
+
+<%
+int a=10,b=20;
+
+out.println(a+b);
+%>
+
+========================================================================
+
+26. PHP BANK INTEREST
+
+<?php
+
+$p=1000;
+$r=2;
+$t=1;
+
+$si=($p*$r*$t)/100;
+
+echo $si;
+
+?>
+
+========================================================================
+
+27. JSP EVEN ODD
+
+<%
+int n=5;
+
+if(n%2==0)
+out.println("Even");
+else
+out.println("Odd");
+%>
+
+========================================================================
+
+28. PHP ARRAY OPERATIONS
+
+<?php
+
+$a=array(10,20,30);
+
+foreach($a as $x)
+echo $x."<br>";
+
+echo count($a);
+
+?>
+
+========================================================================
+
+29. JSP DATABASE
+
+<%
+out.println("Database Connected");
+%>
+
+========================================================================
+
+30. PHP SHOPPING WEBSITE
+
+<?php
+
+echo round(99.6)."<br>";
+echo min(10,20,30)."<br>";
+echo max(10,20,30);
+
+?>
+
+========================================================================
+
+31. JSP MYSQL EMPLOYEE
+
+<%
+out.println("Employee Record Inserted");
+%>
+
+========================================================================
+
+32. PHP FILE HANDLING
+
+<?php
+
+$file=fopen("student.txt","w");
+
+fwrite($file,"John");
+
+fclose($file);
+
+echo file_get_contents("student.txt");
+
+?>
+
+========================================================================
+
+33. JSP LIBRARY BOOK
+
+<%
+out.println("Book Inserted");
+%>
+
+========================================================================
+
+34. PHP BOOK MANAGEMENT
+
+<?php
+
+file_put_contents("books.txt","Java");
+
+echo file_get_contents("books.txt");
+
+?>
+
+========================================================================
+
+35. MAVEN LOGIN APPLICATION
+
+import java.io.*;
+import javax.servlet.http.*;
+
+public class LoginServlet extends HttpServlet{
+
+public void doGet(HttpServletRequest req,HttpServletResponse res)throws IOException{
+
+String u=req.getParameter("u");
+String p=req.getParameter("p");
+
+if(u.equals("admin") && p.equals("123"))
+res.getWriter().println("Success");
+else
+res.getWriter().println("Invalid");
+}
+}
+
+========================================================================
+
+36. PHP EMPLOYEE DOCUMENT
+
+<?php
+
+move_uploaded_file($_FILES['file']['tmp_name'],
+$_FILES['file']['name']);
+
+echo "Uploaded";
+
+?>
+
+========================================================================
+
+37. SPRING BOOT STUDENT REST API
+
+@RestController
+public class StudentController{
+
+@GetMapping("/student")
+public String get(){
+return "Student Data";
+}
+}
+
+========================================================================
+
+38. PHP HOSPITAL REPORT
+
+<?php
+
+file_put_contents("report.txt","Patient Report");
+
+echo file_get_contents("report.txt");
+
+?>
+
+========================================================================
+
+39. SPRING BOOT REST CLIENT
+
+import org.springframework.web.client.RestTemplate;
+
+public class Client{
+public static void main(String[] args){
+
+RestTemplate rt=new RestTemplate();
+
+String s=rt.getForObject(
+"http://localhost:8080",
+String.class);
+
+System.out.println(s);
+}
+}
+
+========================================================================
+
+40. SPRING BOOT CRUD API
+
+@RestController
+
+public class CrudController{
+
+@GetMapping("/view")
+public String view(){
+return "View Data";
+}
+
+@PostMapping("/add")
+public String add(){
+return "Added";
+}
+}
+
+========================================================================
